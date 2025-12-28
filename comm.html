@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Communication Skills Quiz - Class 10</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        text-align: center;
+    }
+    .quiz-box {
+        background: white;
+        width: 500px;
+        margin: 40px auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+    h2 {
+        color: #333;
+    }
+    .option {
+        display: block;
+        background: #eee;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .option:hover {
+        background: #ddd;
+    }
+    #timer {
+        font-weight: bold;
+        color: red;
+    }
+    #score {
+        font-size: 20px;
+        color: green;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Communication Skills Quiz</h2>
+    <p>Class 10</p>
+    <p>Time Left: <span id="timer">15</span> seconds</p>
+
+    <h3 id="question"></h3>
+    <div id="options"></div>
+
+    <h3 id="score"></h3>
+</div>
+
+<script>
+    const quiz = [
+        {
+            question: "1. What is communication?",
+            options: [
+                "Sharing information",
+                "Reading books",
+                "Writing notes",
+                "Listening music"
+            ],
+            answer: 0
+        },
+        {
+            question: "2. Which is a verbal communication?",
+            options: [
+                "Gestures",
+                "Facial expressions",
+                "Speaking",
+                "Posture"
+            ],
+            answer: 2
+        },
+        {
+            question: "3. Which skill helps in understanding others better?",
+            options: [
+                "Speaking loudly",
+                "Active listening",
+                "Ignoring people",
+                "Interrupting"
+            ],
+            answer: 1
+        },
+        {
+            question: "4. Body language is a type of?",
+            options: [
+                "Written communication",
+                "Verbal communication",
+                "Non-verbal communication",
+                "Formal communication"
+            ],
+            answer: 2
+        },
+        {
+            question: "5. Which is important for effective communication?",
+            options: [
+                "Clear message",
+                "Noise",
+                "Confusion",
+                "Anger"
+            ],
+            answer: 0
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let timeLeft = 15;
+    let timer;
+
+    function loadQuestion() {
+        if (currentQuestion >= quiz.length) {
+            document.querySelector(".quiz-box").innerHTML =
+                "<h2>Quiz Completed</h2><p id='score'>Your Score: " + score + " / " + quiz.length + "</p>";
+            return;
+        }
+
+        document.getElementById("question").innerText = quiz[currentQuestion].question;
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        quiz[currentQuestion].options.forEach((option, index) => {
+            const btn = document.createElement("div");
+            btn.className = "option";
+            btn.innerText = option;
+            btn.onclick = () => checkAnswer(index);
+            optionsDiv.appendChild(btn);
+        });
+
+        timeLeft = 15;
+        document.getElementById("timer").innerText = timeLeft;
+        clearInterval(timer);
+        timer = setInterval(countdown, 1000);
+    }
+
+    function countdown() {
+        timeLeft--;
+        document.getElementById("timer").innerText = timeLeft;
+
+        if (timeLeft === 0) {
+            clearInterval(timer);
+            currentQuestion++;
+            loadQuestion();
+        }
+    }
+
+    function checkAnswer(selected) {
+        clearInterval(timer);
+        if (selected === quiz[currentQuestion].answer) {
+            score++;
+        }
+        currentQuestion++;
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
